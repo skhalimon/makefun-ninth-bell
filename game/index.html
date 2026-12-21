@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninth Bell — an escape room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">🔔 <span>The Ninth Bell</span></div>
+    <div id="objective" title="Current objective">…</div>
+    <div id="hud-right">
+      <span id="timer" title="Time in the room">00:00</span>
+      <button id="btn-hint" title="A nudge, only when you are stuck (H)">💡 Hint</button>
+      <button id="btn-help" title="How to play (?)">? Help</button>
+      <button id="btn-reset" title="Start the night over">↺ Reset</button>
+    </div>
+  </header>
+
+  <main id="stage-wrap">
+    <canvas id="stage" width="1280" height="620"></canvas>
+    <div id="hover-label" hidden></div>
+
+    <section id="panel-title" class="overlay" hidden>
+      <div class="card title-card">
+        <div class="bell-row">🔔 🔔 🔔 🔔 🔔</div>
+        <h1>The Ninth Bell</h1>
+        <p class="story">Clockmaker Elowen Vane vanished the night her great clock
+        stopped at <b>nine</b> — and her study locked itself against the world,
+        with you inside it. A chained door, a dark keypad, a cabinet of symbols,
+        and a room that already knows every answer, hidden in plain sight.</p>
+        <p class="how"><b>How to play:</b> click anything that catches your eye.
+        Found items collect in your satchel below; click a lock and the right
+        item is used for you. Read the note. Count what the room shows you.
+        Keys: <b>H</b> hint · <b>?</b> help · <b>Esc</b> close · digits on the keypad.</p>
+        <button id="btn-start" class="big">Step into the study</button>
+        <p class="fine">One room · three locks · no jump scares, only clocks.</p>
+      </div>
+    </section>
+
+    <section id="panel-keypad" class="overlay" hidden>
+      <div class="keypad-flex">
+        <div class="card note-card" id="keypad-note" hidden>
+          <h3>✉ The torn note</h3>
+          <pre id="keypad-note-text"></pre>
+        </div>
+        <div class="card keypad-card" id="keypad-card">
+          <h3>Keypad — wall safe</h3>
+          <div id="keypad-display">····</div>
+          <div id="keypad-grid"></div>
+          <p class="fine">Hour · circled day · painted bells</p>
+          <button class="close" data-close>Step back (Esc)</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-cabinet" class="overlay" hidden>
+      <div class="card cabinet-card">
+        <h3>The cabinet's three dials</h3>
+        <p class="fine">Click a dial to turn it. The bookshelf knows the order,
+        spine by spine, left to right.</p>
+        <div id="dial-row"></div>
+        <div id="dial-names"></div>
+        <button class="close" data-close>Step back (Esc)</button>
+      </div>
+    </section>
+
+    <section id="panel-note" class="overlay" hidden>
+      <div class="card note-card big-note">
+        <h3>✉ The torn note</h3>
+        <pre id="note-text"></pre>
+        <button class="close" data-close>Fold it away (Esc)</button>
+      </div>
+    </section>
+
+    <section id="panel-books" class="overlay" hidden>
+      <div class="card books-card">
+        <h3>The top shelf, up close</h3>
+        <div id="book-row"></div>
+        <p>Three fat volumes carry gold symbols on their spines, left to right:
+        a <b>crescent moon</b>, a <b>bell</b>, a <b>star</b>.
+        Everything else is gear tables and tide charts.</p>
+        <button class="close" data-close>Step back (Esc)</button>
+      </div>
+    </section>
+
+    <section id="panel-help" class="overlay" hidden>
+      <div class="card help-card">
+        <h3>How to play</h3>
+        <ul>
+          <li><b>Click</b> anything in the room — rug, drawer, clock, painting, door. Hovering names what you are looking at.</li>
+          <li>Items you find go to the <b>satchel</b> below. Click a lock and the right item is used automatically; or click an item first to hold it up, then click its target.</li>
+          <li>Click the <b>torn note</b> in your satchel to read it again.</li>
+          <li>Every answer is <b>in plain sight</b>: the stopped clock, the circled calendar day, the painted bells, the gold book spines.</li>
+          <li><b>H</b> asks for a hint (it costs score). <b>Esc</b> closes panels. Digits type on the keypad. <b>↺ Reset</b> restarts the night.</li>
+          <li>Three locks bar the way out: the keypad's safe, the cabinet's dials, and the chained door itself.</li>
+        </ul>
+        <button class="close" data-close>Back to the room (Esc)</button>
+      </div>
+    </section>
+
+    <section id="panel-win" class="overlay win-overlay" hidden>
+      <div class="card win-card">
+        <div class="bell-row">🔔 ✨ 🌙 ✨ 🔔</div>
+        <h1>The ninth bell rings</h1>
+        <p class="story">Chain down, moon key turned, and the study lets you go.
+        Behind you, very softly, the great clock begins to tick again —
+        nine bells, right on time.</p>
+        <div id="win-stats"></div>
+        <button id="btn-again" class="big">Play again</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="message" role="status">…</div>
+
+  <footer id="satchel">
+    <span id="satchel-label">🎒 Satchel</span>
+    <div id="inventory"></div>
+    <span id="satchel-empty">empty — search the room</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
